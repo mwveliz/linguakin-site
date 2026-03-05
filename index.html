@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinguaKin | The Polyglot's Comparative Reference</title>
+    <style>
+        :root {
+            /* Muted, Premium Palette */
+            --bg: #1a152e;
+            --card-bg: rgba(45, 38, 71, 0.7);
+            --accent: #e68a00; /* Non-vibrant Orange */
+            --text-main: #f0edf5;
+            --text-dim: #a9a1c1;
+            --glass: rgba(255, 255, 255, 0.03);
+            --image-bezel: rgba(255, 255, 255, 0.07);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at top right, #2d234a, #1a152e);
+            color: var(--text-main);
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Hero Section */
+        header {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+            letter-spacing: -2px;
+        }
+
+        h1 span {
+            color: var(--accent);
+        }
+
+        .tagline {
+            font-size: 1.4rem;
+            color: var(--text-dim);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+
+        /* Modules Section */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 6rem;
+        }
+
+        .module-card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 30px;
+            border: 1px solid var(--glass);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(230, 138, 0, 0.2);
+        }
+
+        .module-card h3 {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Image Showcase Shared Styles (for both galleries) */
+        .image-showcase-container {
+            display: flex;
+            justify-content: center;
+            margin: 6rem 0; /* Space around the showcase */
+            perspective: 1000px; /* Essential for the lift effect */
+        }
+
+        .image-showcase-grid {
+            display: grid;
+            gap: 2.5rem;
+            justify-items: center;
+        }
+
+        .image-showcase-grid img {
+            width: 100%;
+            max-width: 280px; /* Focus the imagery */
+            border-radius: 25px; /* Softer, app-like look */
+            
+            /* The "Brilliant" Effect: multi-layered shadow + bezel */
+            border: 1px solid var(--image-bezel);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.4), 
+                        0 18px 36px -18px rgba(0, 0, 0, 0.5);
+            
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), 
+                        box-shadow 0.4s ease;
+            cursor: pointer;
+        }
+
+        .image-showcase-grid img:hover {
+            /* Interactive "Lift and Pop" */
+            transform: scale(1.06) translateY(-10px);
+            
+            /* Intensify the shadow for depth */
+            box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.5), 
+                        0 30px 60px -30px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Specific grids for 2-column and 3-column */
+        .grid-2col {
+            grid-template-columns: repeat(2, 1fr);
+            max-width: 700px; /* Keeps the 2 images close and centered */
+        }
+        
+        .grid-3col {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        /* Feature Title for Galleries */
+        .showcase-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 3rem;
+            color: var(--text-main);
+        }
+        .showcase-title span { color: var(--accent); }
+
+        /* Language Families Section */
+        .families-section {
+            background: var(--glass);
+            padding: 4rem;
+            border-radius: 40px;
+            margin-bottom: 6rem;
+        }
+
+        .families-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .family-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .family-box {
+            background: rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .family-box h4 {
+            margin: 0 0 0.5rem 0;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .family-box p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        /* Call to Action and Footer */
+        .details-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 6rem;
+        }
+
+        .details-list ul { list-style: none; padding: 0; }
+        .details-list li { margin-bottom: 1.5rem; padding-left: 1.5rem; position: relative; }
+        .details-list li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 20px rgba(230, 138, 0, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-dim);
+            border-top: 1px solid var(--glass);
+            padding-top: 4rem;
+        }
+
+        /* Responsiveness */
+        @media (max-width: 900px) {
+            .modules-grid, .details-list { grid-template-columns: 1fr; }
+            h1 { font-size: 3rem; }
+            .grid-2col, .grid-3col { grid-template-columns: 1fr; gap: 4rem; }
+            .families-section { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Lingua<span>Kin</span></h1>
+        <p class="tagline">The first comprehensive, offline-first encyclopedia for polyglots. Learn at your own pace, across multiple families, simultaneously.</p>
+        <a href="https://play.google.com/store/apps/details?id=com.linguakin.app" class="cta-btn">Download for Android</a>
+    </header>
+
+    <section class="modules-grid">
+        <div class="module-card">
+            <h3>Learning</h3>
+            <p>Master vocabulary with interactive flashcards across Nouns, Verbs, Adjectives, and more. Supported by native TTS.</p>
+        </div>
+        <div class="module-card">
+            <h3>Testing</h3>
+            <p>Challenge yourself with the Offline Quiz & Game Mode. Track your strengths and progress via local SQLite storage.</p>
+        </div>
+        <div class="module-card">
+            <h3>Comparative Grammar</h3>
+            <p>Deep encyclopedic guides tracking morphology, phonology, and syntactic alignments across related languages.</p>
+        </div>
+    </section>
+
+    <div class="image-showcase-container">
+        <section>
+            <h3 class="showcase-title">Core Feature Showcase</h3>
+            <div class="image-showcase-grid grid-2col">
+                <img src="assets/image4.png" alt="Learning Interface">
+                <img src="assets/image5.png" alt="Testing and Progression Tracking">
+            </div>
+        </section>
+    </div>
+
+    <div class="image-showcase-container">
+        <section>
+            <h3 class="showcase-title"><span>Brilliant</span> Interface Reference</h3>
+            <div class="image-showcase-grid grid-3col">
+                <img src="assets/image1.png" alt="Language Map View">
+                <img src="assets/image2.png" alt="Quiz Mode">
+                <img src="assets/image3.png" alt="Comparative Grammar Matrix">
+            </div>
+        </section>
+    </div>
+
+    <section class="families-section">
+        <h2>Explore 73 Languages. 19 Families.</h2>
+        <div class="family-grid">
+            <div class="family-box"><h4>Romance</h4><p>Spanish, French, Italian, Portuguese, Romanian</p></div>
+            <div class="family-box"><h4>Slavic</h4><p>Czech, Slovak, Polish</p></div>
+            <div class="family-box"><h4>Slavic Cyrillic</h4><p>Russian, Bulgarian, Serbian, Belarusian, Macedonian</p></div>
+            <div class="family-box"><h4>Germanic</h4><p>German, Dutch, Flemish</p></div>
+            <div class="family-box"><h4>Nordic</h4><p>Swedish, Danish, Norwegian</p></div>
+            <div class="family-box"><h4>Sino-Tibetan</h4><p>Mandarin, Cantonese, Burmese, Tibetan, Dzongkha</p></div>
+            <div class="family-box"><h4>Semitic</h4><p>Arabic, Syriac</p></div>
+            <div class="family-box"><h4>Finno-Ugric</h4><p>Hungarian, Estonian, Finnish</p></div>
+            <div class="family-box"><h4>Indo-Aryan</h4><p>Hindi, Bengali, Marathi, Punjabi, Gujarati, Urdu...</p></div>
+            <div class="family-box"><h4>Turkic & Central</h4><p>Turkish, Azerbaijani, Kazakh, Kyrgyz, Uyghur, Tatar</p></div>
+            <div class="family-box"><h4>Kartvelian</h4><p>Georgian, Mingrelian, Svan, Laz</p></div>
+            <div class="family-box"><h4>Iranian</h4><p>Persian, Pashto, Kurdish, Tajik</p></div>
+            <div class="family-box"><h4>Dravidian</h4><p>Telugu, Tamil, Kannada, Malayalam</p></div>
+            <div class="family-box"><h4>Austronesian</h4><p>Indonesian, Malay</p></div>
+            <div class="family-box"><h4>Austroasiatic</h4><p>Khmer, Mon</p></div>
+            <div class="family-box"><h4>Baltic</h4><p>Lithuanian, Latvian</p></div>
+            <div class="family-box"><h4>Mongolic</h4><p>Mongolian, Buryat, Kalmyk</p></div>
+            <div class="family-box"><h4>Kra-Dai</h4><p>Thai, Lao, Shan</p></div>
+        </div>
+    </section>
+
+    <section class="details-list">
+        <div>
+            <h3>🚀 Built for Performance</h3>
+            <ul>
+                <li><strong>Offline-First:</strong> Complete database management using <code>expo-sqlite</code>.</li>
+                <li><strong>Native TTS:</strong> High-quality on-device pronunciation guidance via <code>expo-speech</code>.</li>
+                <li><strong>Cross-Platform:</strong> Rigid architecture built with TypeScript and Expo for iOS and Android.</li>
+            </ul>
+        </div>
+        <div>
+            <h3>🌍 Polyglot Mindset</h3>
+            <ul>
+                <li><strong>Zero Casino Mechanics:</strong> No forced streaks or gamification that steals your focus. Progress is stored locally in <code>async-storage</code>.</li>
+                <li><strong>Comparative Reference:</strong> View morphological, phonological, and syntactic alignments across related languages.</li>
+                <li><strong>Deep Lexicon:</strong> Vocabulary sorted across functional categories for immediate reference.</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer>
+        <p>Built by Miguel Veliz. Designed for the curious. <br>
+        <a href="https://dev.to/mwveliz/building-linguakin-a-universal-language-learning-app-1iii">Read the Developer Story</a></p>
+    </footer>
+</div>
+
+</body>
+</html>
